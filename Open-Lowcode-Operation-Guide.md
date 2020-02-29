@@ -28,6 +28,13 @@ You will need to:
   * Copy the beta zip file in the project root folder
   * If you have 7-Zip, Use the 7 Zip option Extract here
   * If you use standard Windows zip manager, click extract all, and be sure to remove the last element of the proposed classpath (highlighted in red) so that elements are unzipped under your Eclipse project folder directly
+* Refresh the project (F5 in eclipse or right click as below)
+* Add all the JARs in the lib folder inside your project classpath (Project / Properties / Build Path / Add Jar)
+* Adapt the two batches (launchserver.bat and launchclient.bat) to the specifics of your environment. This includes especially adapting the java folder and javafxrt.jar path to your local installation. If java8 JDK is your main java installation, it may be OK to have only “java” in the command line.
+* Create an automatic code generation configuration by:
+   * using the Run Configuration 
+   * Configure a run configuration with the org.openlowcode.system.module.Module class and the sandbox project model (fully classified name) as parameter
+* Run the automatic code configuration and refresh the project in Eclipse (F5 after having selected project)
 
 # Application Architecture
 
@@ -72,15 +79,48 @@ _Note: Other databases support can be added with a quick delay (around a week) b
 # Operation Procedures
 
 ## Server Installation
-
-
 ## Change the encryption key
+
+It is highly recommended to override the class holding the 2-ways encryption key. The procedure is described below
+
+ * Create a project with the 2 following JARS of Open Lowcode (OlcClient.jar, OlcServer.jar) in the lib folder
+ * Create a class org.openlowcode.tools.enc.OlcEncrypterString with the code as mentioned below (you can copy paste and change the key)
+
+```java 
+package org.openlowcode.tools.enc;
+public class OLcEncrypterString {
+	protected static String getEncryptionString() {
+		return "YourNewKeyHere";
+	}
+}
+```
+
+* Rebuild the OLcClient.jar and OlcServer.jar. You will find below a sample ant file
+
+```xml
+<project default = "buildnewjar">
+ <target name="compilekeyclass">
+        	<javac encoding="utf-8" srcdir="./src" destdir="./bin" debug="true" debuglevel="source,lines,vars" >
+			<include name="org/openlowcode/**" />			
+		</javac>
+ </target>
+ <target name="buildnewjar" depends="compilekeyclass">
+        <jar destfile="./lib/OLcServer.jar" update ="true">
+        	<fileset dir="./bin/" includes="org/openlowcode/tools/enc/OLcEncrypterString.class" />
+		</jar>
+		<jar destfile="./lib/OLcClient.jar" update="true">
+			<fileset dir="./bin/" includes="org/openlowcode/tools/enc/OLcEncrypterString.class" />
+		</jar>
+ </target>
+ </project>
+```
 
 ## Initial Configuration and server start
 
 To start the server, it is necessary to configure the launch batch to be adapted to the environment. Below is shown an example of launch file  (called launchserver.bat) on Windows. The batch would be called launchserver.sh on an Unix environment.
 
-`java -classpath D:\java\ws\CSPData\lib\derby.jar;D:\java\lib\ext\jfxrt.jar;D:\java\ws\PT1\bin\OLcServer.jar;.\bin\;.\lib\javax.mail.jar;.\lib\commons-logging-1.2.jar;.\lib\fontbox-2.0.7.jar;.\lib\pdfbox-2.0.7.jar;.\lib\commons-collections4-4.2.jar;.\lib\commons-compress-1.18.jar;.\lib\poi-4.0.1.jar;.\lib\poi-ooxml-4.0.1.jar;.\lib\poi-ooxml-schemas-4.0.1.jar;.\lib\xmlbeans-3.0.2.jar org.openlowcode.server.runtime.OLcServer 
+```
+java -classpath D:\java\ws\CSPData\lib\derby.jar;D:\java\lib\ext\jfxrt.jar;D:\java\ws\PT1\bin\OLcServer.jar;.\bin\;.\lib\javax.mail.jar;.\lib\commons-logging-1.2.jar;.\lib\fontbox-2.0.7.jar;.\lib\pdfbox-2.0.7.jar;.\lib\commons-collections4-4.2.jar;.\lib\commons-compress-1.18.jar;.\lib\poi-4.0.1.jar;.\lib\poi-ooxml-4.0.1.jar;.\lib\poi-ooxml-schemas-4.0.1.jar;.\lib\xmlbeans-3.0.2.jar org.openlowcode.server.runtime.OLcServer 
 ./log/ 
 8080 bugkiller.app.Bugkiller;customersales.app.Customersales;gallium.pvts.Pvts 
 true 
@@ -93,7 +133,8 @@ nicolas@openlowcode.com
 <mailpassword> 
 DERBY 
 D:\java8\ws\CSPData\derby
-OlcClient.jar`
+OlcClient.jar
+```
 
 The launch file includes the classpath of the server (in blue above). The classpath should include:
  * The specific application JARs to be deployed (to be precised by the development team)
