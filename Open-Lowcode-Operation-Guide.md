@@ -2,8 +2,8 @@ The following operation procedures are documented
 * [Development Platform setup](#Development-Platform-setup)
 * [Application Architecture](#Application-Architecture)
 * [Server Installation Prerequisites](#Server-Installation-Prerequisites)
-* Operation Procedures
-   *  [Installation](#Installation)
+* [Operation Procedures](#Operation-Procedures)
+   *  [Server Installation](#Server-Installation)
    *  [Change the encryption key](#Change-the-encryption-key)
    *  [Initial Configuration and server start](#Initial-Configuration-and-server-start)
    *  [Test Database Installation](#Test-Database-Installation)
@@ -71,7 +71,7 @@ _Note: Other databases support can be added with a quick delay (around a week) b
 
 # Operation Procedures
 
-## Installation
+## Server Installation
 
 ## Change the encryption key
 
