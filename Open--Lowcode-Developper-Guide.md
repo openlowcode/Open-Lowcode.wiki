@@ -524,6 +524,10 @@ public class CreaterelatedticketAction extends AbsCreaterelatedticketAction {
 
 ## Pages
 
+In addition to automatically generated pages, specific pages can be added to the application.  Specific pages are always reached by being called by a specific action.
+
+### Pages Declaration
+
 A page is declared as shown in the code sample below :
  * declaring the page 
  * adding input parameters  by specifying all the input arguments (data). It is also possible to declare a page as using the output attributes of an action. This second method is very convenient.
@@ -543,4 +547,57 @@ createrelatedticketpage.addInputParameter(new StringArgument("NEWTICKETNAME",64)
 createrelatedticketpage.linkPageToAction(createrelatedticket);
 
 this.AddPage(createrelatedticketpage);
+```
+### Widgets
+
+### Sample Page
+
+The code sample below shows how to define a page with 3 sections:
+ * a trivial constructor
+ * the getContent method, where the page is declared:
+    * the method returns the main widget of the page , here a vertical ScomponentBand
+    * The declaration of an action with the gathering of action data from page widget (in lighter blue)
+ * a method that allows to generate the page title 
+
+```java
+public class CreaterelatedticketPage extends AbsCreaterelatedticketPage {
+
+ public CreaterelatedticketPage(String context, DataObjectId<Ticket> baseticketid,  
+ Ticket blankticket,String newticketname) throws GalliumException { 
+  super(context, baseticketid, blankticket,newticketname);
+  }
+
+ @Override
+ protected SPageNode getContent() throws GalliumException {
+  SComponentBand mainpageband = new
+   SComponentBand(SComponentBand.DIRECTION_DOWN,this);
+  SObjectDisplay<Ticket> blanknewticket = new    
+   SobjectDisplay<Ticket>("BLANKNEWTICKET",this.getBlankticket(),
+  TicketDefinition.getTicketDefinition(), this, false);
+  blanknewticket.setHideReadOnly();
+  mainpageband.addElement(blanknewticket);
+  SObjectIdStorage<Ticket> relatedticketid = new  
+   SObjectIdStorage<Ticket>("RELATEDTICKETID",this, this.getBaseticketid());
+  mainpageband.addElement(relatedticketid);
+  SComponentBand buttonband = new SComponentBand(SComponentBand.DIRECTION_RIGHT,this);
+
+  SActionRef createrelatedticket = CreaterelatedticketAction.get().getActionReference();
+  createrelatedticket.addActionBusinessData(relatedticketid.getObjectId(
+   CreaterelatedticketAction.get().getBaseticketidRef()));
+  createrelatedticket.addActionBusinessData(blanknewticket.getObject(
+   CreaterelatedticketAction.get().getNewticketRef()));
+  createrelatedticket.addActionBusinessData(objectnameentryfield.getActionData(
+   CreaterelatedticketAction.get().getNewticketnameRef()));
+  SActionButton create = new SActionButton("Create","",createrelatedticket,this);
+  mainpageband.addElement(create);
+  return mainpageband;
+  }
+
+ @Override
+ public String generateTitle(String context, DataObjectId<Ticket> baseticketid, 
+  Ticket blankticket, String newticketname) throws GalliumException {
+  return "Create related ticket";
+  }
+
+}
 ```
