@@ -1,10 +1,9 @@
 Table of Content
 
-* (Architecture)[#Architecture]
-* (Development Environment)[#Development-Environment]
-* (Declaration of Data Objects)[#Declaration-of-Data-Objects]
-* (Declaration of Data Objects)[#Declaration-of-Data-Objects]
-* (Development on Open Lowcode)[#Development-on-Open-Lowcode]
+* [Architecture](#Architecture)
+* [Development Environment](#Development-Environment)
+* [Declaration of Data Objects](#Declaration-of-Data-Objects)
+* [Development on Open Lowcode](#Development-on-Open-Lowcode)
 
 # Architecture
 
