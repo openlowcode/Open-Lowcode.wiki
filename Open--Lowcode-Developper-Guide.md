@@ -550,6 +550,99 @@ this.AddPage(createrelatedticketpage);
 ```
 ### Widgets
 
+|Widget Name|Aim|Input Data|Actions|
+|-----------|---|----------|-------|
+|SactionButton|A button|N/A|Triggers the action when pushed|
+|SAreaChart|Show a diagram with evolution of different values in time|An array of objects with the records per category per time|Allows to select an array on double click (to be implemented)|
+|SChoiceTextField|Field allowing to display and change a choice (set of values)|A choice data|N/A|
+|SdateField|Field allowing to display and change a date|A date data|N/A|
+|SdecimalField|Field allowing to display and change a decimal|A decimal data|N/A|
+|SfieldSearcher|Widget allowing to search an object from a single search criteria. Typically used with SFieldArray|N/A|Search action for the object is launched|
+|SfileChooser|Choose a file from the local machine and send it to the server|N/A|N/A|
+|SFileDownloader|Download a file in the local machine from the server|A binary file|N/A|
+|SFixSplit|Split the page in two columns|N/A|N/A|
+|SimageChooser|Choose an image from local machine (file or clipboard)|N/A|Can launch an action after image is chosen|
+|SimageDisplay|Display an image, with a small thumbnail in the page, and display the full image when click on thumbnail|Binary file|N/A|
+|Smenu|One « section title » of the menu|N/A|N/A|
+|SmenuBar|Top-level element of a menu|N/A|N/A|
+|SmenuItem|A clickable element of a section title of a menu|N/A|Launches the action linked to menu item|
+SobjectArray
+
+
+Display several objects as a table
+An array of object
+One action on double click,
+One action at the end of update
+SobjectArrayField
+
+
+Shows several objects (typically for links with no content) as a field of the object
+An array of object
+An action for lookup of new object
+An action to execute when object has been looked-up
+
+SObjectBand
+A presentation object allowing to put several components in either column or line
+N/A
+N/A
+SobjectDisplay
+
+Display all fields of an object
+An object
+N/A
+SObjectIdStorage
+Stores the id of an object in the page to allow its usage by the page action 
+An object ID
+N/A
+SobjectSCurve
+
+A s-curve showing opening and closing trend for objects according to lifecycle.
+An array of objects
+Show action when clicking on a specific element
+SobjectSearcher
+
+An integrated widget allowing the search of an object
+
+Embedded search action
+SobjectTreeArray
+
+A tree display of a structure of objects
+A tree of objects
+Action (typically show object) triggered on double click on a line
+SpageText
+
+Type: as title
+Type normal
+
+A label
+N/A
+N/A
+SpopupButton
+
+Display a subpage when pushed
+N/A
+N/A
+SSTringStorage
+Stores a string on the page for use in actions on the page
+A string
+N/A
+StabPane
+
+Defines tab panes in the page
+N/A
+N/A
+StextField
+
+for short text
+
+For long text or text with formatting
+
+A field allowing text entry
+A string
+Possible to configure an action when pressing enter
+
+
+
 ### Sample Page
 
 The code sample below shows how to define a page with 3 sections:
