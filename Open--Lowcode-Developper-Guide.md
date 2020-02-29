@@ -4,6 +4,9 @@ Table of Content
 * [Development Environment](#Development-Environment)
 * [Declaration of Data Objects](#Declaration-of-Data-Objects)
 * [Development on Open Lowcode](#Development-on-Open-Lowcode)
+   * [Utilities](#Utilities)
+   * [Actions](#Actions)
+   * [Pages](#Paegs)
 
 # Architecture
 
