@@ -89,6 +89,22 @@ appuser.addField(new StringField("EMAIL",
 
 ## Properties
 
+A property provides an object with value added features.  It can be added to a data object by a command as shown below
+
+```java
+appuser.addProperty(new StoredObject());
+```
+Properties can have business rules added to precise the behaviour of the property.
+
+### Object Simple Properties
+
+The following properties are available
+
+|Name|Feature|Dependent Properties|Business Rules|
+|----|-------|--------------------|--------------|
+|StoredObject|Allows persistence in database (do not use for transient objects such as reports)|||
+|UniqueIdentified|Identifies an object, allows to update it|StoredObject||
+
 ## Fields and Properties priorities
 
 ## Specific object Layout
