@@ -2,6 +2,15 @@ The following operation procedures are documented
 * [Development Platform setup](#Development-Platform-setup)
 * [Application Architecture](#Application-Architecture)
 * [Server Installation Prerequisites](#Server-Installation-Prerequisites)
+* Operation Procedures
+   *  [Installation](#Installation)
+   *  [Change the encryption key](#Change-the-encryption-key)
+   *  [Initial Configuration and server start](#Initial-Configuration-and-server-start)
+   *  [Test Database Installation](#Test-Database-Installation)
+   *  [Stop Server](#Stop-Server)
+   *  [Restore Server after crash](#Restore-Server-after-crash)
+   *  [Install serveral Servers on the same host](#Install-serveral-Servers-on-the-same-host)
+
 
 # Development Platform setup
 
@@ -59,3 +68,19 @@ Open Lowcode server supports the following databases:
  * MariaDB version 10.2.6 or later 10.2. This is suitable for production usage.
 
 _Note: Other databases support can be added with a quick delay (around a week) by requesting it to [Open Lowcode SAS](mailto:welcome@openlowcode.com) for a fee, or alternatively by implementing necessary modifications yourself._
+
+# Operation Procedures
+
+## Installation
+
+## Change the encryption key
+
+## Initial Configuration and server start
+
+## Test Database Installation
+
+## Stop Server
+
+## Restore Server after crash
+
+## Install serveral Servers on the same host
