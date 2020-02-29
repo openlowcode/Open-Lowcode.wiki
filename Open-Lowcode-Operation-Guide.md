@@ -73,6 +73,23 @@ _Note: Other databases support can be added with a quick delay (around a week) b
 
 ## Server Installation
 
+To start the server, it is necessary to configure the launch batch to be adapted to the environment. Below is shown an example of launch file  (called launchserver.bat) on Windows. The batch would be called launchserver.sh on an Unix environment.
+
+'java -classpath D:\java\ws\CSPData\lib\derby.jar;D:\java\lib\ext\jfxrt.jar;D:\java\ws\PT1\bin\OLcServer.jar;.\bin\;.\lib\javax.mail.jar;.\lib\commons-logging-1.2.jar;.\lib\fontbox-2.0.7.jar;.\lib\pdfbox-2.0.7.jar;.\lib\commons-collections4-4.2.jar;.\lib\commons-compress-1.18.jar;.\lib\poi-4.0.1.jar;.\lib\poi-ooxml-4.0.1.jar;.\lib\poi-ooxml-schemas-4.0.1.jar;.\lib\xmlbeans-3.0.2.jar gallium.server.runtime.GalliumServer 
+./log/ 
+8080 bugkiller.app.Bugkiller;customersales.app.Customersales;gallium.pvts.Pvts 
+true 
+false
+null 
+SSLPASSWORDSMTP 
+ssl0.ovh.net 
+465 
+demauroy@gallium.tech 
+<mailpassword> 
+DERBY 
+D:\java8\ws\CSPData\derby
+OlcClient.jar'
+
 ## Change the encryption key
 
 ## Initial Configuration and server start
