@@ -53,7 +53,39 @@ The diagram below showns an example of the structure of an Open  Lowcode project
 
 ## Data objects
 
+A data object is declared by a command as per the example below. The name of data object has to be unique across the different packages. It is possible to specify that the data object will appear in the menu of the module by specifying “false” to the  “force hide” parameter in the last argument of the definition.
+
+```java
+appuser = new DataObjectDefinition("appuser","Application User",this,false);
+```
+When set as visible (forcehide false), the search page  for the object (called 'Start With...') appears in the module menu.
+
+![Module Menu](https://openlowcode.com/wp-content/uploads/2020/02/ModuleMenu.png)
+
 ## Fields
+
+A field can be added to a data object by a command as per the example below
+
+```java
+appuser.addField(new StringField("EMAIL",
+   "E-Mail",
+   "e-mail at which the user can be reached. The system may send e-mails at this address",
+   80,
+   StringField.INDEXTYPE_EASYSEARCH));
+```
+
+|Name|Feature|Artefact Declaration|
+|----|-------|--------------------|
+|StringField|A text field of specified length, can be made searchable||
+|DecimalField|A field to store a decimal number||
+|TimestampField|A precise date and time||
+|EncryptedStringField|Text field that will be transported and stored encrypted|Note: can be encrypted two ways (encrypted text can be retrieved) or one-way (only possible to compare a text with the encrypted reference to check if they are equal)|
+|ChoiceField|A choice field holding one value in  a predefined list|Choice Fields uses a ChoiceCategory that needs to be declared and registered in the package.|
+|MultipleChoiceField|A choice field holding several values in a predefined list|Choice Fields uses a ChoiceCategory that needs to be declared and registered in the package.|
+|TimePeriodField|A field holding a time period (year, quarter, month...)||
+
+
+**Note: a LargeBinary field is also present but should not be used directly on a data object. You should use instead the FileContent or ImageContent properties.**
 
 ## Properties
 
