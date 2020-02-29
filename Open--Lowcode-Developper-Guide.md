@@ -239,10 +239,17 @@ The following action groups are defined on each object. They provide access to a
 |Business Admin Action Group|Reassign Tasks in workflows<br>force change state outside of constraints (to be implemented)|
 |Executive Review Action Group||
 
-The next page shows the list of actions in each group, and the list of actions where user & access right can be set one by one
+The next page shows the list of actions in each group, and the list of actions where user & access right can be set one by one.
 
+![Actions Per Action Group](https://openlowcode.com/wp-content/uploads/2020/02/Action-Groups.png)
 
 # Development on Open Lowcode
+
+While most Open Lowcode actual application classes are auto-generated from the model files, the developer has, in some cases, to develop some logic that will be executed on the server. 
+
+![Development Structure](https://openlowcode.com/wp-content/uploads/2020/02/DevelopmentStructure2.svg)
+
+While the model file is transformed to actual code, in the development mentioned below, the code written by the developer will be directly executed on the server.
 
 ## Utilities
 
