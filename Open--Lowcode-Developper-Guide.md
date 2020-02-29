@@ -566,82 +566,19 @@ this.AddPage(createrelatedticketpage);
 |Smenu|One « section title » of the menu|N/A|N/A|
 |SmenuBar|Top-level element of a menu|N/A|N/A|
 |SmenuItem|A clickable element of a section title of a menu|N/A|Launches the action linked to menu item|
-SobjectArray
-
-
-Display several objects as a table
-An array of object
-One action on double click,
-One action at the end of update
-SobjectArrayField
-
-
-Shows several objects (typically for links with no content) as a field of the object
-An array of object
-An action for lookup of new object
-An action to execute when object has been looked-up
-
-SObjectBand
-A presentation object allowing to put several components in either column or line
-N/A
-N/A
-SobjectDisplay
-
-Display all fields of an object
-An object
-N/A
-SObjectIdStorage
-Stores the id of an object in the page to allow its usage by the page action 
-An object ID
-N/A
-SobjectSCurve
-
-A s-curve showing opening and closing trend for objects according to lifecycle.
-An array of objects
-Show action when clicking on a specific element
-SobjectSearcher
-
-An integrated widget allowing the search of an object
-
-Embedded search action
-SobjectTreeArray
-
-A tree display of a structure of objects
-A tree of objects
-Action (typically show object) triggered on double click on a line
-SpageText
-
-Type: as title
-Type normal
-
-A label
-N/A
-N/A
-SpopupButton
-
-Display a subpage when pushed
-N/A
-N/A
-SSTringStorage
-Stores a string on the page for use in actions on the page
-A string
-N/A
-StabPane
-
-Defines tab panes in the page
-N/A
-N/A
-StextField
-
-for short text
-
-For long text or text with formatting
-
-A field allowing text entry
-A string
-Possible to configure an action when pressing enter
-
-
+|SobjectArray|Display several objects as a table|An array of object|One action on double click,One action at the end of update|
+|SobjectArrayField|Shows several objects (typically for links with no content) as a field of the object|An array of object|An action for lookup of new object, An action to execute when object has been looked-up|
+|SObjectBand|A presentation object allowing to put several components in either column or line|N/A|N/A|
+|SobjectDisplay|Display all fields of an object|An object|N/A|
+|SObjectIdStorage|Stores the id of an object in the page to allow its usage by the page action |An object ID|N/A|
+|SobjectSCurve|A s-curve showing opening and closing trend for objects according to lifecycle.|An array of objects|Show action when clicking on a specific element|
+|SobjectSearcher|An integrated widget allowing the search of an object|Embedded search action|
+|SobjectTreeArray|A tree display of a structure of objects|A tree of objects|Action (typically show object) triggered on double click on a line|
+|SpageText|A label|N/A|N/A|
+|SpopupButton|Display a subpage when pushed|N/A|N/A|
+|SSTringStorage|Stores a string on the page for use in actions on the page|A string|N/A|
+|STabPane|Defines tab panes in the page|N/A|N/A|
+|StextField|A field allowing text entry|A string|Possible to configure an action when pressing enter|
 
 ### Sample Page
 
