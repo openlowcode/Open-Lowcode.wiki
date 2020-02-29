@@ -6,7 +6,7 @@ Table of Content
 * [Development on Open Lowcode](#Development-on-Open-Lowcode)
    * [Utilities](#Utilities)
    * [Actions](#Actions)
-   * [Pages](#Paegs)
+   * [Pages](#Pages)
 
 # Architecture
 
