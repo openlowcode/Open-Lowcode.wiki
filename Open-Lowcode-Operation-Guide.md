@@ -1,6 +1,6 @@
 The following operation procedures are documented
 * [Development Platform setup](#Development-Platform-setup)
-* {Application Architecture](#Application-Architecture)
+* [Application Architecture](#Application-Architecture)
 
 ## Development Platform setup
 
