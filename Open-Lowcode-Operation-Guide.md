@@ -51,3 +51,10 @@ Open Lowcode server requires the following components on the server:
  * Java Runtime 1.8 (1.8.051 or further)
  * JDBC jar of the database (to be installed in the /lib) folder
  * Operating System: any Unix or Windows operating system able to support the software above
+
+## Supported Databases
+
+Open Lowcode server supports the following databases:
+ * Derby embedded database engine (Apache Derby – 10.12.1.1 or further). This is most appropriate for a low cost development server. In this mode, there is only one database connection for the server, with performance limits.
+ * MariaDB version 10.2.6 or later 10.2. This is suitable for production usage.
+_Note: Other databases support can be added with a quick delay (around a week) by requesting it to [Open Lowcode SAS](mailto:welcome@openlowcode.com), or alternatively by implementing necessary modifications yourself._
