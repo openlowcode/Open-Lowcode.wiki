@@ -253,6 +253,85 @@ While the model file is transformed to actual code, in the development mentioned
 
 ## Utilities
 
+Utilities are small pieces of code written by the developer to precise a behaviour. 
+
+### Multi-Field Constraints
+
+A multi-field Constraint manages that only allowed combinations of  fields are authorized.
+
+#### Behaviour
+
+The algorithm works as defined below:
+ * at object initialization, the values possible to enter in each field (filled or unfilled) are calculated. They are calculated for each field as the combination of values allowed by the previous fields (e.g. for field N, values available are the combinations authorized for this field considering fields 0 to N-1. Note: if the combinations allowed for a field do not include the current value, the field is emptied.
+ * When editing a field, it is only possible to enter an authorized value
+ * After a field has been changed, the following computation is performed for all the other fields of the object in the order of the constraint:
+   * recalculate the restrained values taking into account for each field:
+     * the values set for the previous fields of the constraints
+     * the value just entered
+   * If the value currently entered is not valid of the field:
+     * if there is only one valid value in the restriction possible, the field is set to the only restriction possible
+     * if several values are possible, then the field is emptied.
+
+The multi-constraint is supported for the following field types:
+ * Choice Field: those fields suport fully the multi-field constraints
+ * BigDecimal:  those fields can be constrained, but cannot constrain other fields (they are typically at the end of multi-constraint fields) 
+
+#### Technical Implementation
+
+This utility allows to precise the valid combinations of multiple fields of the object. It is an implementation of an abstract class.
+The constraint is precised by implementing the addData method and adding several lines of constraints as per the sample below.
+
+```java
+@Override
+public void addData() throws GalliumException {
+this.addOneConstraint(ActivitycategoryChoiceDefinition.get().DEV,
+ActivitytypeChoiceDefinition.get().BUSLOG,
+ComplexityChoiceDefinition.get().SIMPLE,
+new BigDecimal(2975.53));
+…
+}	
+
+```
+
+### Print-Out Generators
+
+A print-out generator defines the layout of a PDF print-out for an object. It can query the necessary data (in red below), and will then generate the print-out using the Gallium PDFPage library (in blue below).
+
+```java
+public class FuslevelPrintoutPrintoutGenerator extends PrintOutGenerator<Fuslevel> {
+
+@Override
+public void generateContent(Fuslevel object, PDDocument document) throws IOException, GalliumException {
+	Levtv[] measures = object.getallchildrenforparentpvforlevtv(null);
+	PDFPage page = new PDFPage(document, false,25,30);
+	page.drawBox(false,page.getPageLeft(),
+		page.getPagetop(),page.getPageRight(),3);
+		...
+		page.closepage();
+	}
+}
+```
+
+A specific feature is the PDFPageBand that allows printing across several pages, with page turning managed automatically by the framework. The following primitives are available :
+ * Bullet Text
+ * Paragraph Header
+ * Section Header
+ * Section Page
+ * PDF Multi Page Table
+
+The table below shows an example of page band code with simple widgets in green and table in red. 
+
+```java
+PDFPageBand band = new PDFPageBand(document, headers, true,15,15);
+band.printNewSection(new SectionHeader(20, "Section 1 - Small header"));
+band.printNewSection(new SectionText("This is a text. "));
+PDFMultiPageTable multipagetable = new PDFMultiPageTable(5, 15, new float[]{1,2,0.7f});
+multipagetable.setHeaders(new String[]{"Col 1","Col 2","Col 3e aaze eaz"});
+multipagetable.addOneLineContent(new String[]{"1 - ...","AZ...\n...AA","AZ ...AA"});
+band.printNewSection(multipagetable);
+band.closePageBand();
+```
+
 ## Actions
 
 ## Pages
