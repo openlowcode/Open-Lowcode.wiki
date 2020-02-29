@@ -73,9 +73,14 @@ _Note: Other databases support can be added with a quick delay (around a week) b
 
 ## Server Installation
 
+
+## Change the encryption key
+
+## Initial Configuration and server start
+
 To start the server, it is necessary to configure the launch batch to be adapted to the environment. Below is shown an example of launch file  (called launchserver.bat) on Windows. The batch would be called launchserver.sh on an Unix environment.
 
-'java -classpath D:\java\ws\CSPData\lib\derby.jar;D:\java\lib\ext\jfxrt.jar;D:\java\ws\PT1\bin\OLcServer.jar;.\bin\;.\lib\javax.mail.jar;.\lib\commons-logging-1.2.jar;.\lib\fontbox-2.0.7.jar;.\lib\pdfbox-2.0.7.jar;.\lib\commons-collections4-4.2.jar;.\lib\commons-compress-1.18.jar;.\lib\poi-4.0.1.jar;.\lib\poi-ooxml-4.0.1.jar;.\lib\poi-ooxml-schemas-4.0.1.jar;.\lib\xmlbeans-3.0.2.jar gallium.server.runtime.GalliumServer 
+`java -classpath D:\java\ws\CSPData\lib\derby.jar;D:\java\lib\ext\jfxrt.jar;D:\java\ws\PT1\bin\OLcServer.jar;.\bin\;.\lib\javax.mail.jar;.\lib\commons-logging-1.2.jar;.\lib\fontbox-2.0.7.jar;.\lib\pdfbox-2.0.7.jar;.\lib\commons-collections4-4.2.jar;.\lib\commons-compress-1.18.jar;.\lib\poi-4.0.1.jar;.\lib\poi-ooxml-4.0.1.jar;.\lib\poi-ooxml-schemas-4.0.1.jar;.\lib\xmlbeans-3.0.2.jar org.openlowcode.server.runtime.OLcServer 
 ./log/ 
 8080 bugkiller.app.Bugkiller;customersales.app.Customersales;gallium.pvts.Pvts 
 true 
@@ -84,20 +89,77 @@ null
 SSLPASSWORDSMTP 
 ssl0.ovh.net 
 465 
-demauroy@gallium.tech 
+nicolas@openlowcode.com 
 <mailpassword> 
 DERBY 
 D:\java8\ws\CSPData\derby
-OlcClient.jar'
+OlcClient.jar`
 
-## Change the encryption key
+The launch file includes the classpath of the server (in blue above). The classpath should include:
+ * The specific application JARs to be deployed (to be precised by the development team)
+ * The Open Lowcode Server JAR (OLcServer.jar)
+ * the standard library elements for Javamail and apache PDFBox ( javax.mail.jar, commons-logging-1.2.jar, fontbox-2.0.7.jar, pdfbox-2.0.7.jar)
+ * the Apache POI libraries (commons-collections4-4.2.jar, commons-compress-1.18.jar, poi-4.0.1.jar, poi-ooxml-4.0.1.jar, poi-ooxml-schemas-4.0.1.jar, xmlbeans-3.0.2.jar)
+ * the JDBC library JAR for the database
+The following parameters have to be setup on the GalliumServer (in purple above):
 
-## Initial Configuration and server start
+|Parameter|Explanation|
+|---|---|
+|logfolder|A valid path for the log folder. The application will try to create the log folder if it does not exist|
+|port|port open to clients for socket connection|
+|modulelist|list of module classes separated by  ; . e.g. cspex.pj1.Module1;cspex.pj1.Module2. This has to be precised by the development team<br>To configure the server with only the system module, put ‘null’ (without quotes)<br>Note: the first module specified is the main module of the application.  The system module does not need to be specified and is added by default|
+|auditmessages|either true or false, if set to true, all messages to customers are put in log, increasing significantly log volume. It should be false for production|
+|Reducedlogs|is either true or false: if true, only warning logs are put in logs. It should be true in production|
+|LDAP|ldap server connection string for authentication, enter 'null' if LDAP not setup.<br>If you have a user account, enter a string with the following syntax URL|user|password, where user is the fully qualified name.
+|smpttype|SIMPLESMTP or SSLPASSWORDSMTP or null|
+|smtpserver|e.g. ssl0.ovh.net (if smtptype = SIMPLESMTP or SSLPASSWORDSMTP)|
+|smtpport|e.g. 465 (parameter needed if smtptype = SIMPLESMTP or SSLPASSWORDSMTP)|
+|user|e.g. blabla@toto.com (parameter neededif smtptype = SSLPASSWORDSMTP|
+|password|For the SMTPSERVER (parameter needed if smtptype = SSLPASSWORDSMTP)|
+|DBTYPE| either DERBY or MARIA10.2|
+|URL|path of the folder if derby, JDBC full URL for MARIA10.2|
+|Connection Pool Size|A figure of minimum 1 – e.g. 10 (not needed for DERBY)|
+|User|jdbc database user (not needed for DERBY)|
+|Password|jdbc database password (not needed for DERBY)|
+|Client Jar|The name of the client jar to download. By default (no customized client), it should be OlcClient.jar
+
 
 ## Test Database Installation
 
+It is possible to test the database installation by running the following utility. It will test the following :
+ *  DDL rights are given to the user
+ * Unicode is installed
+
+`java -classpath ./lib/OLcServer.jar;<JDBCJAR> gallium.server.runtime.TestDatabase <DBParameters>`
+
+<JDBCJAR> is the path to the relevant database JDBC Jar, and  <DBparameters> are similar to the GalliumServer parameters :
+
+|Parameter|Explanation|
+|---|---|
+|DBTYPE|either DERBY or MARIA10.2|
+|URL|path of the folder if derby, JDBC full URL for MARIA10.2|
+|User|jdbc database user (not needed for DERBY)|
+|Password|jdbc database password (not needed for DERBY)|
+
 ## Stop Server
+
+To stop the server, you can use the java command below.
+
+`java -classpath ./lib/OLcServer.jar gallium.server.runtime.GalliumServerShutdown port`
+
+where port is the port of the server (e.g. 6000).  The classpath requires the Open Lowcode server jar (OLcServer) with correct path.
 
 ## Restore Server after crash
 
+To restore after server crash, you should perform the following:
+ * restore the database
+ * launch the application server again. There is no persistence on server side so no need of special operation
+
 ## Install serveral Servers on the same host
+
+To install several servers on the same host for different applications, the following is required
+ * Mandatory: have an independent user / schema in the database for each server (each server will create its own tables with the same name, so the database configuration should make that possible). Alternatively, several databases can be used;
+ * Optional: Have a log folder for each server (for the sake of clarity);
+ * Mandatory: specify a port for each server.
+Each server can then be launched and shutdown independently. The only dependency will be the common database if configured so.
+Note: this is not a procedure to have several servers for the same application
