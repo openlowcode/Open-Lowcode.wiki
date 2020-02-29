@@ -58,4 +58,4 @@ Open Lowcode server supports the following databases:
  * Derby embedded database engine (Apache Derby – 10.12.1.1 or further). This is most appropriate for a low cost development server. In this mode, there is only one database connection for the server, with performance limits.
  * MariaDB version 10.2.6 or later 10.2. This is suitable for production usage.
 
-_Note: Other databases support can be added with a quick delay (around a week) by requesting it to [Open Lowcode SAS](mailto:welcome@openlowcode.com), or alternatively by implementing necessary modifications yourself._
+_Note: Other databases support can be added with a quick delay (around a week) by requesting it to [Open Lowcode SAS](mailto:welcome@openlowcode.com) for a fee, or alternatively by implementing necessary modifications yourself._
