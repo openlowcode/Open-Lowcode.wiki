@@ -1,3 +1,5 @@
+This guide applies to Open Lowcode version 1.0.0 and further versions.
+
 The following operation procedures are documented
 * [Development Platform setup](#Development-Platform-setup)
 * [Application Architecture](#Application-Architecture)
