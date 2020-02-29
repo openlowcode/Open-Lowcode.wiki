@@ -523,3 +523,24 @@ public class CreaterelatedticketAction extends AbsCreaterelatedticketAction {
 ```
 
 ## Pages
+
+A page is declared as shown in the code sample below :
+ * declaring the page 
+ * adding input parameters  by specifying all the input arguments (data). It is also possible to declare a page as using the output attributes of an action. This second method is very convenient.
+ * adding the page to the module
+
+```java
+DynamicPageDefinition createrelatedticketpage 
+   = new DynamicPageDefinition("CREATERELATEDTICKET");
+
+    // method 1: declare all parameters
+createrelatedticketpage.addInputParameter(new StringArgument("CONTEXT", 4000));
+createrelatedticketpage.addInputParameter(new ObjectIdArgument("BASETICKETID",ticket));
+createrelatedticketpage.addInputParameter(new ObjectArgument("BLANKTICKET",ticket));
+createrelatedticketpage.addInputParameter(new StringArgument("NEWTICKETNAME",64));
+
+    // method 2: link page input to action output
+createrelatedticketpage.linkPageToAction(createrelatedticket);
+
+this.AddPage(createrelatedticketpage);
+```
