@@ -354,7 +354,7 @@ Note: it is recommended to store queried data in the generate trigger string met
 
 ```java
 
-ublic class SendemailTrigger extends AbsSendemailTrigger {
+public class SendemailTrigger extends AbsSendemailTrigger {
  private TwoDataObjects<Ringattendee, Contact>[] attendees;
  
  @Override
@@ -418,7 +418,59 @@ Action output arguments can be used:
  * Directly to call a page
  * To call a page through another preparation action. This is used when, after the action, an object should be shown. Then, the show object action is called to gather all data necessary to show the object page
 
+![Action Attributes](https://openlowcode.com/wp-content/uploads/2020/02/ActionAttributes.svg)
 
+### Launch specific actions from the interface
 
+Specific actions need to be inserted in the application, which by default consists of automatically generated pages There are several mechanisms to trigger a specific action.
+
+A specific action (static) can be inserted in the module application menu. This is done through the following command: addasMenuAction
+
+```java
+StaticActionDefinition getactiverelease = new StaticActionDefinition("GETACTIVERELEASE","Get active release");
+getactiverelease.setButtonlabel("Get active release");
+getactiverelease.addOutputArgument(new ArrayArgument(new ObjectArgument("RELEASES",release)));
+this.addasMenuAction(getactiverelease);
+```
+_Note that in  the example above, to get a nice label on an action, the method “setButtonLabel”  can be used._
+
+A specific action can be added in an object page (showpage action) provided it has as only input attribute the id of the object. This is done through the following command:
+
+```java
+DynamicActionDefinition preparecreaterelatedticket = new DynamicActionDefinition("PREPARECREATERELATEDTICKET","go to page to create a related ticket");
+preparecreaterelatedticket.setButtonlabel("Create related ticket");
+this.addAction(preparecreaterelatedticket);
+UniqueIdentified uniqueidentifiedforticket = (UniqueIdentified)      ticket.getPropertyByName("UNIQUEIDENTIFIED");
+uniqueidentifiedforticket.addActionOnObjectId(preparecreaterelatedticket);
+```
+
+A specific action can be triggered from a specific page.  In that case, there is no restriction on the input attributes of the action. The specific page needs to be accessible from a standard page indirectly (through another specific action that is itself reachable from the standard page, either directly or indirectly). 
+The general architecture of specific actions and pages is shown in the diagram below (only selected triggers are shown):
+
+#### Launch static actions from menu page
+
+A static action can be added to the module menu as shown in the code sample below. This is done in 3 steps:
+ * declaring the action as a static action (no input parameter)
+ * Adding a “button label” to the action
+ * Adding the action as a menu action
+
+```java
+StaticActionDefinition getallopentickets = new StaticActionDefinition("GETALLOPENTICKETS","sends back all opentickets");
+getallopentickets.setButtonlabel("Open tickets");
+this.addasMenuAction(getallopentickets);
+```
+
+#### Adding an action to the show object button bar
+
+* declaration the action as a dynamic action with as signe unique parameter the object id  (in blue)
+* setting a label to show on the button
+* adding the action to the “uniqueidentified” property of the object
+
+```java
+DynamicActionDefinition preparecreaterelatedticket = new DynamicActionDefinition("PREPARECREATERELATEDTICKET","go to page to create a related ticket");
+preparecreaterelatedticket.addInputArgument(new ObjectIdArgument("BASETICKETID",ticket))
+preparecreaterelatedticket.setButtonlabel("Create related ticket");
+uniqueidentifiedforticket.addActionOnObjectId(preparecreaterelatedticket);
+```
 
 ## Pages
