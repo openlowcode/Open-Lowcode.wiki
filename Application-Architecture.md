@@ -1,0 +1,1 @@
+Open Lowcode is a 3-tier application framework. The diagram below shows the architecture.
