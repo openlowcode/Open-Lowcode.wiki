@@ -123,22 +123,124 @@ The following properties are available in this area
 
 |Name|Feature|Dependent Properties|Business Rules|
 |----|-------|--------------------|--------------|
-
 |Lifecycle|Provides a status to the object|UniqueIdentified|Roll-up lifecycle state to parent|
 |TargetDate|Allows to record a target date for closing the object|Lifecycle||
 |SimpleTaskWorkflow|A  one task workflow that will allow to dispatch objects to team|Lifecycle||
 |ComplexWorkflow|A multi-task workflow|Lifecycle||
 |PrintOut|A generated pdf document|Lifecycle<br>FileContent||
 
+### Links
 
+|Name|Feature|Dependent Properties|Business Rules|
+|----|-------|--------------------|--------------|
+|AutoLink|Allows to link two objects of the same type. This property should be put on the object link|UniqueIdentified for link object and object linked|Symetric link allows to display links without directions<br>Constraint on Same Parent (only allowed to link object which have the same parents)|
+|LinkedToParent|Allows to specify a foreign key. This property should be used on the “child object”|UniqueIdentified for link object and parent|Subobject : a subobject does not appear in main menus, and any update of the subojbect is considered update of the parent|
+|LinkObject|Allows to link two objects of a different type. This property should be put on the object link.|UniqueIdentified for link object and object linked|Constraint on Same Parent (only allowed to link object which have the same parents)<br>UniqueFromLeft : if a second link is added, the first one is deleted, to ensure there is always one object linked from left
 
 ## Fields and Properties priorities
 
+Display elements of properties and fields are shown given a priority. Priority is a figure from -1000 to 1000, with the highest number being the highest priority.
+Data is displayed:
+ * by order of priority in an object display, with the highest priority fields first
+ * for display of tables all fields with priority higher than the watermark (the limit of priority shown in a table).
+
+Display elements for most common properties are documented per order of priority in the table below:
+
+|Priority|Property|Display Element|Comment|
+|--------|--------|---------------|-------|
+|900|Numbered|Number|Label may change if specified
+|850|Versioned|Version|
+|710|Lifecycle|State|
+|700|Named|Name|Label may change if specified
+|700|Targetdate|Target Date|
+|600|Timeslot|Start and End Date|
+|500|-|Fields in link tables|All fields with priority greater than 500 will show in array of links
+|100|Computeddecimal|Decimal field|Decimal field will have the name specified by user
+|-30|Creationlog|Create Time|Can be shown in title or bottom note
+|-50|Iterated|Iteration|Update Note|
+|-90|Creationlog|User summary|Number, first and last name
+|-90|Updatelog|User Summary|Number, first and last name
+|-100|Updatelog|Update time|
+|-110|Lifecycle|Final State time|
 
 
 ## Specific object Layout
 
+Specific layout allows to specify the order and tab on which different property widgets are placed. In order to do so, thefollowing can be specified:
+ * Tabs can be declared on an object;
+ * It is possible to define a widget priority to a property of an object when defining the property, as in the sample below. You can assign a widget display priority either in the default tab or in a specified alternative tab.
+
+```java
+
+   // step 1 – define tabs
+ticketothertab = new ObjectTab("OTHER","Miscellanous", ticket);
+
+   // step 2 – define properties
+LinkedToParent linkedtoparent = new LinkedToParent("TICKET",ticket,new WidgetDisplayPriority(100, this.ticketcommenttab));
+
+```
+
+The table below shows the properties that allow to set a WidgetDisplay
+
+|Property|Widget|Comment|
+|--------|------|-------|
+|LinkedToParent|-|Defines where the table from parent to all children will be drawn on the parent
+AutoLinkObject|Priorityfromleft|Defines where the table from left objects to right will show (note: this is a tree in case of non-symetric autolink)
+|AutoLinkObject|Priorityfromright|Defines where the table from right objects to left will show
+FileContent|Attachmentwidget|The widget showing the attachment list
+ObjectWithWorkflow ( SimpleTaskWorkflow & ComplexTaskWorkflow)|Workflowtablepriority|Table showing all workflow tasks.
+LinkObject|Displayfromleft|Defines where to put the link table on the left object
+LinkObject|Displayfromright|Defines where to put the link table on the right object.
+
 ## Privileges
+
+Privileges can be added on modules. 
+
+### Privilege on Action Group
+
+Privileges provide access to an action group  for an authority under conditions. They are declared as the example below
+
+```java
+this.addPrivilege(new ObjectStatePrivilege(ticket.getReadActionGroup(), 
+   external,
+   new ChoiceValue[]{CLOSED}));
+```
+
+### Privilege directly on Action
+
+Privilege can be added directly on a user defined action. The syntax is generally the same as for an action group
+
+```java
+this.addPrivilege(new ObjectDomainPrivilege(
+   launchmultiyearreport,
+   guestdomain));
+```
+Privilege can be added directly on some standard generated actions. This is done by using a get...AutomaticAction static method on the corresponding property (in blue below)
+
+```java
+
+this.addPrivilege(new ObjectDomainPrivilege(
+   Lifecycle.getChangeStateAutomaticAction(workitem), 
+   businessadmindomain));
+```
+### List of Action Groups
+
+The following action groups are defined on each object. They provide access to a group of standard actions generated by Gallium
+
+|Action Group|Summary|Special Conditions|
+|------------|-------|------------------|
+|Read action Group|Allows access to visualization of all data of this object, including attachment and links|
+|Modify Action Group|Allows access to modification of all data of this object, including attachment and links (from the left)|
+|Steer Action Group|Change state and set target date|
+|Full Action Group|All automatic actions for the object|
+|Lookup Action Group|Search an object (but is not able to read detailed data)|Note: the same authority should not be assigned both the read and lookup action group
+|Create New Action Group|Create a new object or new version of an object|Create new version may be excluded by condition on Versioned property|
+|Data Admin Action Group|Imports objects by file|
+|Business Admin Action Group|Reassign Tasks in workflows<br>force change state outside of constraints (to be implemented)|
+|Executive Review Action Group||
+
+The next page shows the list of actions in each group, and the list of actions where user & access right can be set one by one
+
 
 # Development on Open Lowcode
 
