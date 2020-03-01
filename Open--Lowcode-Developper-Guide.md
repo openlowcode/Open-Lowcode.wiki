@@ -1,3 +1,5 @@
+This version supports [Open Lowcode](https://openlowcode.com/) [Release v1.0.0](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.0.0)
+
 Table of Content
 
 * [Architecture](#Architecture)
