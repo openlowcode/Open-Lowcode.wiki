@@ -6,5 +6,5 @@ Reference Documentation:
 * [Developer Guide](https://github.com/openlowcode/Open-Lowcode/wiki/Open--Lowcode-Developper-Guide)
 * [javadoc](https://openlowcode.org/javadoc/)
 
-Currently, Open Lowcode modules are build with java8 (Zulu - 1.8.0_212). Dependencies are explained for each package
+Currently, Open Lowcode modules are build with java8 (Zulu - 1.8.0_212). Dependencies are explained in the developer guide.
 
