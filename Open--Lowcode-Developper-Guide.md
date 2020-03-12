@@ -9,6 +9,7 @@ Table of Content
    * [Utilities](#Utilities)
    * [Actions](#Actions)
    * [Pages](#Pages)
+* [Framework Versioning](#versioning)
 
 # Architecture
 
@@ -635,3 +636,9 @@ public class CreaterelatedticketPage extends AbsCreaterelatedticketPage {
 
 }
 ```
+
+# Versioning
+
+Open Lowcode follows strict [semanting versioning](https://semver.org/). The package may evolve weekly as new features are added and bugs are fixed for current customers. This may result in several minor versions or patches per month. Minor versions follow strictly backward compatibility so you should be able to upgrade to new minor versions smoothly.
+
+Automatic pages and actions may evolve in patches or minor versions to fix issues and improve ergonomics.
