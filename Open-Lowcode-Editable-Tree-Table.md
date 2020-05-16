@@ -8,7 +8,9 @@ This component incorporates the following great features of spreadsheets:
 
 It also improves on what the spreadsheet can offer:
 * each cell is a data object with its full history and business rules
-* data can be organized by more than 2 dimensions. One Dimension is used for columns, and several dimensions can be put in the hierarchical tree for rows
+* data can be organized by more than 2 dimensions. One Dimension is used for columns, and several dimensions can be put in the hierarchical tree for rows.
+
+As any feature in Open Lowcode, it is completely agnostic to the business process it is used in. You may want to use it to enter grades for a school, financial data or anything else.
 
 # The component
 
