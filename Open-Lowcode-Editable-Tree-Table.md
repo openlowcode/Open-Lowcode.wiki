@@ -1,0 +1,1 @@
+The Editable Tree table widget has been introduced with [Open Lowcode Release 1.7](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.7.0). It is the most powerful widget to date on the path to provide spreadsheet-like ergonomics.
