@@ -24,8 +24,10 @@ Here is an actual example
 
 ```
 EditableTreeTable<TestObject1> mockupgrid = new EditableTreeTable<TestObject1>(objects);
-mockupgrid.setLineGrouping((a) -> (a.getChoice1()), (a) -> (a.getKey()), (a) -> (a.getLabel()));
-mockupgrid.setLineGrouping((a) -> (a.getChoice2()), (a) -> (a.getKey()), (a) -> (a.getLabel()));
+mockupgrid.setLineGrouping((a) -> (a.getChoice1()),
+	(a) -> (a.getKey()), (a) -> (a.getLabel()));
+mockupgrid.setLineGrouping((a) -> (a.getChoice2()),
+	(a) -> (a.getKey()), (a) -> (a.getLabel()));
 mockupgrid.setColumnReadOnlyField("Status",(a)->(a.getStatus()), (a)->(a.getKey()),(a)->
 	(a.getLabel()),EditableTreeTable.GROUPING_SAME);
 mockupgrid.setColumnGrouping((a) -> (a.getTimeperiod()), 
@@ -52,7 +54,8 @@ In Open Lowcode, applications are built by assembling data objects from properti
 ```
 LinkedToParent allocatedtoparent = new LinkedToParent(
 	"ACTBUD", // name of the link
-	project,  // parent object, the editable tree table will display all allocatedbudget elements fora project
+	project,  // parent object, the editable tree table will display 
+		  // all allocatedbudget elements fora project
 	null,     // not used
 	"YEARALLOCATED", // column criteria
 	"DIRECTORATE",   // major line criteria
