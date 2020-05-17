@@ -10,7 +10,7 @@ It also improves on what the spreadsheet can offer:
 * each cell is a data object with its full history and business rules
 * data can be organized by more than 2 dimensions. One Dimension is used for columns, and several dimensions can be put in the hierarchical tree for rows.
 
-![Editable Tree Table concept](htt``````ps://openlowcode.com/wp-content/uploads/2020/05/editabletreetableconcept.png)
+![Editable Tree Table concept](https://openlowcode.com/wp-content/uploads/2020/05/editabletreetableconcept.png)
 
 As any feature in Open Lowcode, it is completely agnostic to the business process it is used in. You may want to use it to enter grades for a school, financial data or anything else.
 
