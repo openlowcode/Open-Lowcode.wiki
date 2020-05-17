@@ -27,7 +27,7 @@ EditableTreeTable<TestObject1> mockupgrid = new EditableTreeTable<TestObject1>(o
 mockupgrid.setLineGrouping((a) -> (a.getChoice1()), (a) -> (a.getKey()), (a) -> (a.getLabel()));
 mockupgrid.setLineGrouping((a) -> (a.getChoice2()), (a) -> (a.getKey()), (a) -> (a.getLabel()));
 mockupgrid.setColumnReadOnlyField("Status",(a)->(a.getStatus()), (a)->(a.getKey()),(a)->
-		(a.getLabel()),EditableTreeTable.GROUPING_SAME);
+	(a.getLabel()),EditableTreeTable.GROUPING_SAME);
 mockupgrid.setColumnGrouping((a) -> (a.getTimeperiod()), 
 	(a) -> (a.encode()), 
 	(a) -> (a.toString()),(a)-> (a.getBigdecimal()),
@@ -35,5 +35,29 @@ mockupgrid.setColumnGrouping((a) -> (a.getTimeperiod()),
         EditableTreeTable.GROUPING_SUM,EditableTreeTable.BIGDECIMAL_OPERATOR,
 	new BigDecimalFormatValidator(7,2));
 ```
+In this example, we declare two levels of line-grouping for choice1 (country) and choice2 (CAPEX/OPEX). The tree will display elements split first by country and second by type of financing. Then, one column is shown agregating the field status, providing it is the same for the whole line. 
+
+Then, we declare a ColumnGrouping using the TimePeriod field as criteria for column, and using the BigDecimal field as payload. All data will be considated by sum (it could be also average...).
+
+The component will display consolidated information whether there is a unique object for the 3 criteria (choice1, choice2, TimePeriod), but will only allow update if there is a single object corresponding to the 3 criteria.
+
+Here is how the widget looks like.
 
 ![Actual Component](https://openlowcode.com/wp-content/uploads/2020/05/editabletreetable.png)
+
+# Integration in Open Lowcode framework
+
+In Open Lowcode, applications are built by assembling data objects from properties (check  the [10 minutes tutorial](m/10-minutes-open-lowcode-tutorial/) for a reminder of Open Lowcode basics. An editable tree table can be configured in the object model through the LinkedToParent property.
+
+```
+LinkedToParent allocatedtoparent = new LinkedToParent(
+	"ACTBUD", // name of the link
+	project,  // parent object, the editable tree table will display all allocatedbudget elements fora project
+	null,     // not used
+	"YEARALLOCATED", // column criteria
+	"DIRECTORATE",   // major line criteria
+	"ENTITY",        // minor line criteria
+	"AMOUNT",        // payload field
+	new String[] {"STATE"},      // read-only columns
+	new String[] {"OBSOLETE"});  // exception value to consolidation
+```
