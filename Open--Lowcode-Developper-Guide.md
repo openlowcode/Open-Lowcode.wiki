@@ -1,4 +1,4 @@
-This version supports [Open Lowcode](https://openlowcode.com/) [Release v1.0.0](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.0.0)
+This version supports [Open Lowcode](https://openlowcode.com/) [Release v1.0.0](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.0.0). You may also want to consult the [Frequently Asked Questions](https://github.com/openlowcode/Open-Lowcode/wiki/Frequently-Asked-Questions)
 
 Table of Content
 
