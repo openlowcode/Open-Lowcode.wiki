@@ -1,4 +1,4 @@
-This guide applies to [Open Lowcode](https://openlowcode.com) [version 1.0.0](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.0.0) and further versions.
+This guide applies to [Open Lowcode](https://openlowcode.com) [version 1.0.0](https://github.com/openlowcode/Open-Lowcode/releases/tag/v1.0.0) and further versions. You may also want to consult the [Frequently Asked Questions](https://github.com/openlowcode/Open-Lowcode/wiki/Frequently-Asked-Questions).
 
 The following operation procedures are documented
 * [Development Platform setup](#Development-Platform-setup)
